@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Planeaciones Docentes Colombia – Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+:root{
+  --yellow:#FCD116;--blue:#003893;--red:#CE1126;
+  --primary:#003893;--primary-l:#1a52b3;--primary-d:#002568;
+  --bg:#F0F4F8;--surface:#fff;--border:#D0D7E0;
+  --text:#1A2332;--muted:#5A6880;
+  --r:12px;--rs:6px;
+  --sh:0 4px 16px rgba(0,56,147,.10);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--primary)}
+.hidden{display:none!important}
+.container{max-width:860px;margin:0 auto;padding:0 20px}
+
+/* FLAG */
+.flag-bar{display:flex;height:6px}
+.flag-bar span,.flag-bar-sm span{flex:1;display:block}
+.flag-bar-sm{display:flex;height:3px;width:60px;margin:0 auto 12px;border-radius:2px;overflow:hidden}
+.fy{background:var(--yellow);flex:2!important}
+.fb{background:var(--blue)}
+.fr{background:var(--red)}
+
+/* HEADER */
+header{background:linear-gradient(135deg,var(--primary-d),var(--primary) 60%,var(--primary-l));color:#fff;box-shadow:0 4px 20px rgba(0,56,147,.2);position:sticky;top:0;z-index:100}
+.h-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:12px}
+.h-logo{display:flex;align-items:center;gap:14px}
+.h-icon{width:46px;height:46px;background:rgba(252,209,22,.2);border:2px solid rgba(252,209,22,.45);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:21px;color:var(--yellow);flex-shrink:0}
+.h-text h1{font-size:1.25rem;font-weight:700;line-height:1.2}
+.h-text p{font-size:.75rem;color:rgba(255,255,255,.72);margin-top:2px}
+.h-badge{display:flex;align-items:center;gap:6px;background:rgba(252,209,22,.18);border:1px solid rgba(252,209,22,.38);color:var(--yellow);padding:5px 11px;border-radius:20px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.demo-tag{background:rgba(206,17,38,.22);border:1px solid rgba(206,17,38,.4);color:#f87171;padding:4px 10px;border-radius:20px;font-size:.72rem;font-weight:700;letter-spacing:.5px}
+
+/* MAIN */
+main{flex:1;padding:28px 0}
+
+/* PROGRESS */
+.prog-wrap{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.prog-track{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--primary-l));border-radius:3px;transition:width .4s ease;width:25%}
+.prog-label{font-size:.78rem;color:var(--muted);font-weight:500;white-space:nowrap}
+
+/* STEPS NAV */
+.steps-nav{display:flex;align-items:center;margin-bottom:18px;overflow-x:auto;padding-bottom:4px}
+.step-btn{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:none;cursor:pointer;padding:4px 8px;flex-shrink:0}
+.s-num{width:30px;height:30px;border-radius:50%;background:var(--border);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:700;transition:all .3s}
+.s-name{font-size:.68rem;color:var(--muted);font-weight:500;transition:color .3s}
+.step-btn.active .s-num{background:var(--primary);color:#fff;box-shadow:0 2px 8px rgba(0,56,147,.4)}
+.step-btn.active .s-name{color:var(--primary);font-weight:700}
+.step-btn.done .s-num{background:#22c55e;color:#fff}
+.step-btn.done .s-name{color:#16a34a}
+.s-conn{flex:1;height:2px;background:var(--border);min-width:14px;transition:background .3s}
+.s-conn.done{background:#22c55e}
+
+/* FORM CARD */
+.form-card{background:var(--surface);border-radius:16px;box-shadow:var(--sh);border:1px solid var(--border);overflow:hidden}
+.step-panel{padding:26px 30px;animation:fi .3s ease}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.step-hdr{display:flex;align-items:flex-start;gap:14px;margin-bottom:24px;padding-bottom:18px;border-bottom:2px solid var(--bg)}
+.step-hdr i.si{font-size:26px;color:var(--primary);margin-top:2px;flex-shrink:0}
+.step-hdr h2{font-size:1.2rem;font-weight:700;line-height:1.2}
+.step-hdr p{font-size:.83rem;color:var(--muted);margin-top:3px}
+
+/* FORM ELEMENTS */
+.fg{margin-bottom:18px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:.83rem;font-weight:600;color:var(--text);margin-bottom:5px}
+label i{color:var(--primary);margin-right:4px;font-size:.78rem}
+.req{color:var(--red);font-size:.78rem}
+input[type=text],input[type=number],input[type=date],input[type=time],select,textarea{
+  width:100%;padding:9px 13px;border:1.5px solid var(--border);border-radius:var(--rs);
+  font-family:inherit;font-size:.88rem;color:var(--text);background:var(--surface);
+  transition:border-color .2s,box-shadow .2s;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(0,56,147,.09)}
+input.err,select.err,textarea.err{border-color:var(--red)}
+textarea{resize:vertical;min-height:76px}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23003893' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:34px}
+small{display:block;margin-top:3px;font-size:.73rem;color:var(--muted)}
+
+/* SCHEDULE */
+.sched{border:1.5px solid var(--border);border-radius:var(--r);overflow:hidden}
+.sched-intro{display:flex;align-items:center;gap:7px;padding:11px 15px;background:var(--bg);font-size:.83rem;color:var(--muted);border-bottom:1px solid var(--border)}
+.day-row{display:flex;align-items:center;padding:11px 15px;border-bottom:1px solid var(--border);gap:14px;flex-wrap:wrap;transition:background .2s}
+.day-row:last-child{border-bottom:none}
+.day-row:hover{background:#f8f9fe}
+.day-row.active{background:#f0f4ff}
+.day-check{display:flex;align-items:center;gap:7px;cursor:pointer;min-width:108px;margin:0}
+.day-check input[type=checkbox]{width:17px;height:17px;accent-color:var(--primary);cursor:pointer;flex-shrink:0}
+.day-label{font-size:.88rem;font-weight:600;color:var(--text);display:flex;align-items:center;gap:5px}
+.day-label i{font-size:.72rem;color:var(--border);margin:0;transition:color .2s}
+.day-row.active .day-label i{color:#22c55e}
+.time-inputs{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.time-pair{display:flex;flex-direction:column;gap:2px}
+.time-pair label{font-size:.68rem;color:var(--muted);font-weight:500;margin:0}
+.time-pair input[type=time]{width:115px;padding:7px 9px;font-size:.88rem}
+.time-sep{color:var(--muted);font-size:.78rem;margin-top:13px}
+.sched-sum{display:flex;align-items:center;gap:7px;margin-top:12px;padding:9px 13px;background:#f0fdf4;border:1px solid #86efac;border-radius:var(--rs);color:#166534;font-size:.83rem;font-weight:500}
+.sched-sum i{color:#22c55e}
+
+/* CHECKBOXES */
+.cb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:7px}
+.cb-item{display:flex;align-items:center;gap:7px;padding:7px 11px;border:1.5px solid var(--border);border-radius:var(--rs);cursor:pointer;font-size:.83rem;font-weight:400;color:var(--text);transition:all .2s;margin:0}
+.cb-item:hover{border-color:var(--primary);background:#f0f4ff}
+.cb-item input[type=checkbox]{width:15px;height:15px;accent-color:var(--primary);flex-shrink:0}
+
+/* GENERATE */
+.gen-section{margin-top:22px;padding:18px;background:linear-gradient(135deg,#f0f4ff,#e8f0fe);border:2px solid rgba(0,56,147,.14);border-radius:var(--r)}
+.gen-info{display:flex;align-items:flex-start;gap:11px;margin-bottom:14px;color:var(--primary-d)}
+.gen-info i{font-size:1.25rem;margin-top:2px;color:var(--yellow)}
+.gen-info strong{display:block;font-weight:700;font-size:.93rem}
+.gen-info p{font-size:.83rem;color:var(--muted);margin:0}
+.btn-gen{width:100%;padding:13px 22px;background:linear-gradient(135deg,var(--primary),var(--primary-l));color:#fff;border:none;border-radius:var(--r);font-family:inherit;font-size:.97rem;font-weight:700;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 4px 16px rgba(0,56,147,.35)}
+.btn-gen:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,56,147,.45)}
+.btn-gen:active{transform:none}
+
+/* NAV */
+.form-nav{display:flex;align-items:center;justify-content:space-between;padding:15px 30px;background:var(--bg);border-top:1px solid var(--border)}
+.btn-p,.btn-s{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:var(--rs);font-family:inherit;font-size:.88rem;font-weight:600;cursor:pointer;border:none;transition:all .2s}
+.btn-p{background:var(--primary);color:#fff;box-shadow:0 2px 8px rgba(0,56,147,.3)}
+.btn-p:hover{background:var(--primary-l);transform:translateY(-1px)}
+.btn-s{background:var(--surface);color:var(--text);border:1.5px solid var(--border)}
+.btn-s:hover{background:var(--bg);border-color:var(--primary)}
+.btn-pdf{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;background:#CE1126;color:#fff;border:none;border-radius:var(--rs);font-family:inherit;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .2s;box-shadow:0 2px 8px rgba(206,17,38,.3)}
+.btn-pdf:hover{background:#a80f1e;transform:translateY(-1px)}
+
+/* RESULTS */
+.res-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;gap:11px;flex-wrap:wrap}
+.res-hdr h2{font-size:1.3rem;font-weight:700}
+.res-hdr h2 i{color:var(--primary);margin-right:7px}
+.res-hdr p{font-size:.83rem;color:var(--muted);margin-top:3px}
+
+/* TABS */
+.tabs-nav{display:flex;gap:3px;border-bottom:2px solid var(--border)}
+.tab-btn{display:flex;align-items:center;gap:7px;padding:11px 18px;background:none;border:none;border-bottom:3px solid transparent;margin-bottom:-2px;font-family:inherit;font-size:.88rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s}
+.tab-btn:hover{color:var(--primary)}
+.tab-btn.active{color:var(--primary);border-bottom-color:var(--primary);background:rgba(0,56,147,.04)}
+.tab-panel{background:var(--surface);border-radius:0 0 var(--r) var(--r);border:1px solid var(--border);border-top:none;overflow:hidden}
+.pdf-bar{padding:14px 22px;background:var(--bg);border-bottom:1px solid var(--border);display:flex;justify-content:flex-end}
+.plan-content{padding:26px 30px}
+
+/* PLAN DOC */
+.doc-hdr{text-align:center;margin-bottom:26px;padding-bottom:22px;border-bottom:3px solid var(--primary)}
+.doc-inst{font-size:1.05rem;font-weight:700;color:var(--primary-d);text-transform:uppercase;letter-spacing:.4px}
+.doc-title{font-size:1.45rem;font-weight:800;color:var(--primary);margin:7px 0}
+.doc-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:.83rem;color:var(--muted)}
+.doc-meta span{display:flex;align-items:center;gap:4px}
+.doc-meta i{color:var(--primary)}
+.doc-sec{margin-bottom:22px}
+.doc-sec-title{display:flex;align-items:center;gap:7px;font-size:.95rem;font-weight:700;color:var(--primary-d);padding:9px 13px;background:linear-gradient(135deg,#f0f4ff,#e8f0fe);border-left:4px solid var(--primary);border-radius:0 var(--rs) var(--rs) 0;margin-bottom:11px}
+.doc-sec-title i{color:var(--primary);font-size:.86rem}
+.doc-text{font-size:.88rem;color:var(--text);line-height:1.7;padding:0 4px}
+.doc-list{list-style:none;padding:0;margin:0}
+.doc-list li{padding:5px 0 5px 18px;font-size:.88rem;color:var(--text);line-height:1.6;position:relative;border-bottom:1px solid #f1f5f9}
+.doc-list li:last-child{border-bottom:none}
+.doc-list li::before{content:'▸';position:absolute;left:0;color:var(--primary);font-size:.78rem;top:6px}
+.doc-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}
+.doc-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.doc-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--rs);padding:13px}
+.doc-card-title{font-size:.74rem;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px}
+.cron-table{width:100%;border-collapse:collapse;font-size:.83rem}
+.cron-table th{background:var(--primary);color:#fff;padding:9px 13px;text-align:left;font-weight:600;font-size:.77rem;text-transform:uppercase;letter-spacing:.4px}
+.cron-table td{padding:9px 13px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5}
+.cron-table tr:last-child td{border-bottom:none}
+.cron-table tr:nth-child(even) td{background:#f8faff}
+.eval-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:11px}
+.pct-row{display:flex;gap:7px;flex-wrap:wrap}
+.pct{display:flex;align-items:center;gap:5px;padding:5px 11px;border-radius:20px;font-size:.8rem;font-weight:600}
+.pct-ser{background:#dbeafe;color:#1e40af}
+.pct-saber{background:#dcfce7;color:#166534}
+.pct-hacer{background:#fef9c3;color:#713f12}
+
+/* CLASE CARD */
+.clase-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r);margin-bottom:18px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.clase-hdr{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;background:linear-gradient(135deg,var(--primary-d),var(--primary));color:#fff;flex-wrap:wrap;gap:7px}
+.clase-num{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;opacity:.8}
+.clase-titulo{font-size:.97rem;font-weight:700;flex:1;min-width:0}
+.clase-fecha{display:flex;align-items:center;gap:5px;font-size:.8rem;background:rgba(255,255,255,.15);padding:4px 9px;border-radius:20px}
+.clase-body{padding:18px}
+.momento{margin-bottom:14px;padding:13px;border-radius:var(--rs);border-left:4px solid}
+.m-ap{background:#eff6ff;border-color:#3b82f6}
+.m-de{background:#f0fdf4;border-color:#22c55e}
+.m-ci{background:#faf5ff;border-color:#a855f7}
+.m-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.m-title{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.m-ap .m-title{color:#1d4ed8}.m-de .m-title{color:#15803d}.m-ci .m-title{color:#7e22ce}
+.m-dur{font-size:.72rem;padding:2px 7px;border-radius:10px;font-weight:600}
+.m-ap .m-dur{background:#dbeafe;color:#1d4ed8}.m-de .m-dur{background:#dcfce7;color:#15803d}.m-ci .m-dur{background:#f3e8ff;color:#7e22ce}
+.m-act{font-size:.8rem;font-weight:600;color:var(--text);margin-bottom:3px}
+.m-desc{font-size:.83rem;color:var(--text);line-height:1.6}
+.clase-foot{padding:13px 18px;background:var(--bg);border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:11px;font-size:.81rem}
+.cf-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.cf-val{color:var(--text);line-height:1.5;margin-top:3px}
+
+/* LOADING */
+#loading{position:fixed;inset:0;background:rgba(0,20,60,.68);backdrop-filter:blur(5px);z-index:9000;display:flex;align-items:center;justify-content:center;padding:20px}
+.loading-card{background:var(--surface);border-radius:16px;padding:38px;text-align:center;max-width:380px;width:100%;box-shadow:0 8px 32px rgba(0,56,147,.2)}
+.spinner{width:50px;height:50px;border:5px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:spin .9s linear infinite;margin:0 auto 18px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-card h3{font-size:1.15rem;font-weight:700;margin-bottom:6px}
+.loading-card p{font-size:.83rem;color:var(--muted)}
+
+/* FOOTER */
+footer{background:var(--primary-d);color:rgba(255,255,255,.7);padding:22px 20px;text-align:center;font-size:.8rem}
+.foot-sub{margin-top:3px;font-size:.73rem;opacity:.55}
+
+/* TOAST */
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;padding:11px 22px;border-radius:8px;font-size:.86rem;font-weight:600;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,.22);animation:fi .3s ease}
+
+@media(max-width:640px){
+  .step-panel,.plan-content{padding:18px 14px}
+  .form-nav{padding:13px 14px}
+  .frow{grid-template-columns:1fr}
+  .doc-grid-3{grid-template-columns:1fr}
+  .doc-grid-2{grid-template-columns:1fr}
+  .clase-foot{grid-template-columns:1fr}
+  .steps-nav .s-name{display:none}
+}
+@media(max-width:480px){
+  .day-row{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="flag-bar"><span class="fy"></span><span class="fb"></span><span class="fr"></span></div>
+  <div class="h-inner container">
+    <div class="h-logo">
+      <div class="h-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+      <div class="h-text">
+        <h1>Planeaciones Docentes</h1>
+        <p>Herramienta para docentes colombianos &middot; Primaria 1° a 5°</p>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span class="demo-tag">DEMO</span>
+      <div class="h-badge"><i class="fas fa-file-alt"></i> <span>Sin IA</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="container">
+
+<!-- FORM SECTION -->
+<div id="form-section">
+  <div class="prog-wrap">
+    <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+    <div class="prog-label" id="prog-label">Paso 1 de 4</div>
+  </div>
+
+  <div class="steps-nav">
+    <button class="step-btn active" data-step="1"><span class="s-num">1</span><span class="s-name">Docente</span></button>
+    <div class="s-conn" id="conn-1"></div>
+    <button class="step-btn" data-step="2"><span class="s-num">2</span><span class="s-name">Académico</span></button>
+    <div class="s-conn" id="conn-2"></div>
+    <button class="step-btn" data-step="3"><span class="s-num">3</span><span class="s-name">Horario</span></button>
+    <div class="s-conn" id="conn-3"></div>
+    <button class="step-btn" data-step="4"><span class="s-num">4</span><span class="s-name">Contenidos</span></button>
+  </div>
+
+  <div class="form-card">
+
+    <!-- STEP 1 -->
+    <div class="step-panel" id="step-1">
+      <div class="step-hdr">
+        <i class="fas fa-user-tie si"></i>
+        <div><h2>Información del Docente</h2><p>Datos institucionales para el encabezado de la planeación</p></div>
+      </div>
+      <div class="frow">
+        <div class="fg">
+          <label><i class="fas fa-user"></i> Nombre del docente <span class="req">*</span></label>
+          <input type="text" id="nombre" placeholder="Ej: María López García" />
+        </div>
+        <div class="fg">
+          <label><i class="fas fa-calendar"></i> Año escolar</label>
+          <input type="number" id="anio" min="2024" max="2030" value="2025" />
+        </div>
+      </div>
+      <div class="fg">
+        <label><i class="fas fa-school"></i> Institución educativa <span class="req">*</span></label>
+        <input type="text" id="institucion" placeholder="Ej: I.E. La Candelaria" />
+      </div>
+      <div class="frow">
+        <div class="fg">
+          <label><i class="fas fa-map-marker-alt"></i> Municipio <span class="req">*</span></label>
+          <input type="text" id="municipio" placeholder="Ej: Bogotá" />
+        </div>
+        <div class="fg">
+          <label><i class="fas fa-map"></i> Departamento</label>
+          <select id="departamento">
+            <option value="">Seleccionar...</option>
+            <option>Amazonas</option><option>Antioquia</option><option>Arauca</option>
+            <option>Atlántico</option><option>Bolívar</option><option>Boyacá</option>
+            <option>Caldas</option><option>Caquetá</option><option>Casanare</option>
+            <option>Cauca</option><option>Cesar</option><option>Chocó</option>
+            <option>Córdoba</option><option>Cundinamarca</option><option selected>Bogotá D.C.</option>
+            <option>Guainía</option><option>Guaviare</option><option>Huila</option>
+            <option>La Guajira</option><option>Magdalena</option><option>Meta</option>
+            <option>Nariño</option><option>Norte de Santander</option><option>Putumayo</option>
+            <option>Quindío</option><option>Risaralda</option><option>San Andrés y Providencia</option>
+            <option>Santander</option><option>Sucre</option><option>Tolima</option>
+            <option>Valle del Cauca</option><option>Vaupés</option><option>Vichada</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step-panel hidden" id="step-2">
+      <div class="step-hdr">
+        <i class="fas fa-book-open si"></i>
+        <div><h2>Información Académica</h2><p>Asignatura, grado y período que vas a planear</p></div>
+      </div>
+      <div class="frow">
+        <div class="fg">
+          <label><i class="fas fa-th"></i> Área / Asignatura <span class="req">*</span></label>
+          <select id="area">
+            <option value="">Seleccionar área...</option>
+            <option value="Matemáticas">Matemáticas</option>
+            <option value="Lenguaje">Lenguaje y Literatura</option>
+            <option value="Ciencias Naturales">Ciencias Naturales</option>
+            <option value="Ciencias Sociales">Ciencias Sociales</option>
+            <option value="Ética y Valores Humanos">Ética y Valores Humanos</option>
+            <option value="Educación Artística">Educación Artística</option>
+            <option value="Educación Física">Educación Física y Salud</option>
+            <option value="Informática y Tecnología">Informática y Tecnología</option>
+            <option value="Inglés">Inglés</option>
+            <option value="Educación Religiosa">Educación Religiosa</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label><i class="fas fa-graduation-cap"></i> Grado <span class="req">*</span></label>
+          <select id="grado">
+            <option value="">Seleccionar...</option>
+            <option value="Primero (1°)">Primero (1°)</option>
+            <option value="Segundo (2°)">Segundo (2°)</option>
+            <option value="Tercero (3°)">Tercero (3°)</option>
+            <option value="Cuarto (4°)">Cuarto (4°)</option>
+            <option value="Quinto (5°)">Quinto (5°)</option>
+          </select>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="fg">
+          <label><i class="fas fa-clock"></i> Período académico <span class="req">*</span></label>
+          <select id="periodo">
+            <option value="">Seleccionar...</option>
+            <option value="Primer Período">Primer Período</option>
+            <option value="Segundo Período">Segundo Período</option>
+            <option value="Tercer Período">Tercer Período</option>
+            <option value="Cuarto Período">Cuarto Período</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label><i class="fas fa-hourglass-half"></i> Horas semanales</label>
+          <input type="number" id="horas" min="1" max="10" value="4" />
+        </div>
+      </div>
+      <div class="frow">
+        <div class="fg">
+          <label><i class="fas fa-calendar-day"></i> Fecha inicio del período</label>
+          <input type="date" id="fecha-inicio" />
+        </div>
+        <div class="fg">
+          <label><i class="fas fa-calendar-week"></i> Semanas del período</label>
+          <input type="number" id="semanas" min="4" max="16" value="10" />
+        </div>
+      </div>
+      <div class="fg">
+        <label><i class="fas fa-users"></i> Grupo / Salón</label>
+        <input type="text" id="grupo" placeholder="Ej: 3A, Grupo 2" />
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step-panel hidden" id="step-3">
+      <div class="step-hdr">
+        <i class="fas fa-calendar-alt si"></i>
+        <div><h2>Horario de Clases</h2><p>Selecciona los días y horas en que dictas esta asignatura</p></div>
+      </div>
+      <div class="sched">
+        <div class="sched-intro"><i class="fas fa-info-circle"></i><span>Marca los días en que tienes clase y el horario de cada sesión</span></div>
+        <!-- days -->
+        <div class="day-row" id="row-lu"><label class="day-check"><input type="checkbox" id="d-lu" value="Lunes"/><span class="day-label"><i class="fas fa-circle-check"></i> Lunes</span></label><div class="time-inputs hidden" id="t-lu"><div class="time-pair"><label>Inicio</label><input type="time" id="i-lu" value="07:00"/></div><span class="time-sep"><i class="fas fa-arrow-right"></i></span><div class="time-pair"><label>Fin</label><input type="time" id="f-lu" value="08:00"/></div></div></div>
+        <div class="day-row" id="row-ma"><label class="day-check"><input type="checkbox" id="d-ma" value="Martes"/><span class="day-label"><i class="fas fa-circle-check"></i> Martes</span></label><div class="time-inputs hidden" id="t-ma"><div class="time-pair"><label>Inicio</label><input type="time" id="i-ma" value="07:00"/></div><span class="time-sep"><i class="fas fa-arrow-right"></i></span><div class="time-pair"><label>Fin</label><input type="time" id="f-ma" value="08:00"/></div></div></div>
+        <div class="day-row" id="row-mi"><label class="day-check"><input type="checkbox" id="d-mi" value="Miércoles"/><span class="day-label"><i class="fas fa-circle-check"></i> Miércoles</span></label><div class="time-inputs hidden" id="t-mi"><div class="time-pair"><label>Inicio</label><input type="time" id="i-mi" value="07:00"/></div><span class="time-sep"><i class="fas fa-arrow-right"></i></span><div class="time-pair"><label>Fin</label><input type="time" id="f-mi" value="08:00"/></div></div></div>
+        <div class="day-row" id="row-ju"><label class="day-check"><input type="checkbox" id="d-ju" value="Jueves"/><span class="day-label"><i class="fas fa-circle-check"></i> Jueves</span></label><div class="time-inputs hidden" id="t-ju"><div class="time-pair"><label>Inicio</label><input type="time" id="i-ju" value="07:00"/></div><span class="time-sep"><i class="fas fa-arrow-right"></i></span><div class="time-pair"><label>Fin</label><input type="time" id="f-ju" value="08:00"/></div></div></div>
+        <div class="day-row" id="row-vi"><label class="day-check"><input type="checkbox" id="d-vi" value="Viernes"/><span class="day-label"><i class="fas fa-circle-check"></i> Viernes</span></label><div class="time-inputs hidden" id="t-vi"><div class="time-pair"><label>Inicio</label><input type="time" id="i-vi" value="07:00"/></div><span class="time-sep"><i class="fas fa-arrow-right"></i></span><div class="time-pair"><label>Fin</label><input type="time" id="f-vi" value="08:00"/></div></div></div>
+      </div>
+      <div class="sched-sum hidden" id="sched-sum"><i class="fas fa-check-circle"></i><span id="sched-sum-txt"></span></div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step-panel hidden" id="step-4">
+      <div class="step-hdr">
+        <i class="fas fa-list-check si"></i>
+        <div><h2>Contenidos y Metodología</h2><p>Temáticas a desarrollar y enfoque pedagógico</p></div>
+      </div>
+      <div class="fg">
+        <label><i class="fas fa-book"></i> Temáticas y contenidos a desarrollar <span class="req">*</span></label>
+        <textarea id="tematicas" rows="4" placeholder="Ej: Los números hasta el 1000, suma y resta sin reagrupación, figuras geométricas básicas, medidas de longitud..."></textarea>
+      </div>
+      <div class="fg">
+        <label><i class="fas fa-star"></i> DBA / Indicadores de logro</label>
+        <textarea id="dba" rows="3" placeholder="Ej: Comprende textos narrativos sencillos e identifica personajes principales..."></textarea>
+      </div>
+      <div class="fg">
+        <label><i class="fas fa-chalkboard"></i> Metodología</label>
+        <select id="metodologia">
+          <option value="Constructivismo">Constructivismo (Piaget)</option>
+          <option value="Aprendizaje Significativo">Aprendizaje Significativo (Ausubel)</option>
+          <option value="Escuela Nueva">Escuela Nueva</option>
+          <option value="Aprendizaje Basado en Proyectos">Aprendizaje Basado en Proyectos (ABP)</option>
+          <option value="Aprendizaje Cooperativo">Aprendizaje Cooperativo</option>
+          <option value="Pedagogía Activa">Pedagogía Activa</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label><i class="fas fa-cubes"></i> Recursos disponibles</label>
+        <div class="cb-grid">
+          <label class="cb-item"><input type="checkbox" value="Tablero y marcadores" checked/> Tablero y marcadores</label>
+          <label class="cb-item"><input type="checkbox" value="Libros de texto" checked/> Libros de texto</label>
+          <label class="cb-item"><input type="checkbox" value="Cuadernos" checked/> Cuadernos</label>
+          <label class="cb-item"><input type="checkbox" value="Material concreto"/> Material concreto</label>
+          <label class="cb-item"><input type="checkbox" value="Computadores"/> Computadores</label>
+          <label class="cb-item"><input type="checkbox" value="Video beam"/> Video beam</label>
+          <label class="cb-item"><input type="checkbox" value="Fotocopias"/> Fotocopias</label>
+          <label class="cb-item"><input type="checkbox" value="Material reciclable"/> Material reciclable</label>
+        </div>
+      </div>
+      <div class="fg">
+        <label><i class="fas fa-sticky-note"></i> Consideraciones especiales</label>
+        <textarea id="consider" rows="2" placeholder="Ej: Estudiantes con PIAR, zona rural, multigradualidad..."></textarea>
+      </div>
+
+      <div class="gen-section">
+        <div class="gen-info">
+          <i class="fas fa-file-alt"></i>
+          <div>
+            <strong>Listo para generar</strong>
+            <p>Se creará el plan de período y la planeación clase a clase con la información ingresada.</p>
+          </div>
+        </div>
+        <button id="btn-gen" class="btn-gen">
+          <i class="fas fa-wand-magic-sparkles"></i> Generar Planeación
+        </button>
+      </div>
+    </div>
+
+    <!-- NAV -->
+    <div class="form-nav">
+      <button id="btn-prev" class="btn-s" style="display:none"><i class="fas fa-arrow-left"></i> Anterior</button>
+      <div></div>
+      <button id="btn-next" class="btn-p">Siguiente <i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+</div><!-- /form-section -->
+
+<!-- RESULTS SECTION -->
+<div id="results-section" class="hidden">
+  <div class="res-hdr">
+    <div>
+      <h2><i class="fas fa-file-alt"></i> Planeación Generada</h2>
+      <p id="res-sub">Planeación educativa lista para usar</p>
+    </div>
+    <button id="btn-nueva" class="btn-s"><i class="fas fa-plus"></i> Nueva Planeación</button>
+  </div>
+
+  <div class="tabs-nav">
+    <button class="tab-btn active" data-tab="periodo"><i class="fas fa-calendar-check"></i> Plan de Período</button>
+    <button class="tab-btn" data-tab="clases"><i class="fas fa-chalkboard"></i> Planeación Clase a Clase</button>
+  </div>
+
+  <div class="tab-panel active" id="tab-periodo">
+    <div class="pdf-bar"><button class="btn-pdf" id="btn-pdf-p"><i class="fas fa-file-pdf"></i> Descargar PDF</button></div>
+    <div class="plan-content" id="cont-periodo"></div>
+  </div>
+
+  <div class="tab-panel hidden" id="tab-clases">
+    <div class="pdf-bar"><button class="btn-pdf" id="btn-pdf-c"><i class="fas fa-file-pdf"></i> Descargar PDF</button></div>
+    <div class="plan-content" id="cont-clases"></div>
+  </div>
+</div>
+
+</div><!-- /container -->
+</main>
+
+<footer>
+  <div class="container">
+    <div class="flag-bar-sm"><span class="fy"></span><span class="fb"></span><span class="fr"></span></div>
+    <p>Planeaciones Docentes Colombia &mdash; Herramienta para docentes de primaria</p>
+    <p class="foot-sub">Basado en lineamientos del MEN &middot; DBA &middot; Estándares Básicos de Competencias</p>
+  </div>
+</footer>
+
+<!-- LOADING -->
+<div id="loading" class="hidden">
+  <div class="loading-card">
+    <div class="spinner"></div>
+    <h3>Generando planeación...</h3>
+    <p>Organizando la información, por favor espera</p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+// ============================================================
+// ESTADO
+// ============================================================
+let step = 1;
+const STEPS = 4;
+let fd = {}; // form data cache
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  initSchedule();
+  initListeners();
+  setDefaultDate();
+  updateUI();
+});
+
+function setDefaultDate() {
+  const d = new Date();
+  document.getElementById('fecha-inicio').valueAsDate = d;
+}
+
+// ============================================================
+// LISTENERS
+// ============================================================
+function initListeners() {
+  document.getElementById('btn-next').addEventListener('click', nextStep);
+  document.getElementById('btn-prev').addEventListener('click', prevStep);
+  document.getElementById('btn-gen').addEventListener('click', generate);
+  document.getElementById('btn-nueva').addEventListener('click', reset);
+  document.getElementById('btn-pdf-p').addEventListener('click', () => exportPDF('periodo'));
+  document.getElementById('btn-pdf-c').addEventListener('click', () => exportPDF('clases'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+  document.querySelectorAll('.step-btn').forEach(b => b.addEventListener('click', () => { if (+b.dataset.step < step) goToStep(+b.dataset.step); }));
+}
+
+// ============================================================
+// SCHEDULE
+// ============================================================
+const DAYS = [
+  {id:'lu', name:'Lunes'},
+  {id:'ma', name:'Martes'},
+  {id:'mi', name:'Miércoles'},
+  {id:'ju', name:'Jueves'},
+  {id:'vi', name:'Viernes'}
+];
+
+function initSchedule() {
+  DAYS.forEach(d => {
+    const cb = document.getElementById(`d-${d.id}`);
+    const ti = document.getElementById(`t-${d.id}`);
+    const row = document.getElementById(`row-${d.id}`);
+    cb.addEventListener('change', () => {
+      ti.classList.toggle('hidden', !cb.checked);
+      row.classList.toggle('active', cb.checked);
+      updateSchedSummary();
+    });
+    ['i','f'].forEach(p => {
+      document.getElementById(`${p}-${d.id}`)?.addEventListener('change', updateSchedSummary);
+    });
+  });
+}
+
+function getSchedule() {
+  return DAYS
+    .filter(d => document.getElementById(`d-${d.id}`)?.checked)
+    .map(d => ({
+      dia: d.name,
+      inicio: document.getElementById(`i-${d.id}`)?.value || '07:00',
+      fin:    document.getElementById(`f-${d.id}`)?.value || '08:00'
+    }));
+}
+
+function updateSchedSummary() {
+  const sched = getSchedule();
+  const el = document.getElementById('sched-sum');
+  const txt = document.getElementById('sched-sum-txt');
+  if (!sched.length) { el.classList.add('hidden'); return; }
+  el.classList.remove('hidden');
+  txt.textContent = 'Clases: ' + sched.map(s => `${s.dia} ${s.inicio}–${s.fin}`).join(' | ');
+}
+
+// ============================================================
+// FORM NAV
+// ============================================================
+function nextStep() {
+  if (!validate(step)) return;
+  if (step < STEPS) { step++; updateUI(); }
+}
+function prevStep() {
+  if (step > 1) { step--; updateUI(); }
+}
+function goToStep(n) { step = n; updateUI(); }
+
+function updateUI() {
+  for (let i = 1; i <= STEPS; i++) {
+    document.getElementById(`step-${i}`)?.classList.toggle('hidden', i !== step);
+  }
+  document.querySelectorAll('.step-btn').forEach(b => {
+    const n = +b.dataset.step;
+    b.classList.toggle('active', n === step);
+    b.classList.toggle('done',   n < step);
+  });
+  for (let i = 1; i < STEPS; i++) {
+    document.getElementById(`conn-${i}`)?.classList.toggle('done', i < step);
+  }
+  document.getElementById('prog-fill').style.width = (step / STEPS * 100) + '%';
+  document.getElementById('prog-label').textContent = `Paso ${step} de ${STEPS}`;
+  document.getElementById('btn-prev').style.display = step === 1 ? 'none' : 'inline-flex';
+  document.getElementById('btn-next').style.display = step === STEPS ? 'none' : 'inline-flex';
+}
+
+// ============================================================
+// VALIDATION
+// ============================================================
+function validate(s) {
+  clearErr();
+  if (s === 1) {
+    if (!v('nombre'))     { err('nombre', 'Requerido'); return false; }
+    if (!v('institucion')){ err('institucion', 'Requerido'); return false; }
+    if (!v('municipio'))  { err('municipio', 'Requerido'); return false; }
+  }
+  if (s === 2) {
+    if (!v('area'))   { err('area', 'Selecciona el área'); return false; }
+    if (!v('grado'))  { err('grado', 'Selecciona el grado'); return false; }
+    if (!v('periodo')){ err('periodo', 'Selecciona el período'); return false; }
+  }
+  if (s === 3) {
+    if (!getSchedule().length) { toast('Selecciona al menos un día de clase'); return false; }
+  }
+  if (s === 4) {
+    if (!v('tematicas')){ err('tematicas', 'Describe las temáticas a desarrollar'); return false; }
+  }
+  return true;
+}
+
+function v(id) { return document.getElementById(id)?.value.trim(); }
+function err(id, msg) {
+  const el = document.getElementById(id);
+  if (el) el.classList.add('err');
+  toast(msg);
+}
+function clearErr() { document.querySelectorAll('.err').forEach(e => e.classList.remove('err')); }
+
+// ============================================================
+// COLLECT DATA
+// ============================================================
+function collect() {
+  return {
+    nombre:      v('nombre')      || 'Docente',
+    anio:        v('anio')        || '2025',
+    institucion: v('institucion') || 'Institución Educativa',
+    municipio:   v('municipio')   || '',
+    depto:       v('departamento')|| '',
+    area:        v('area')        || 'Matemáticas',
+    grado:       v('grado')       || 'Tercero (3°)',
+    periodo:     v('periodo')     || 'Primer Período',
+    horas:       v('horas')       || '4',
+    fechaInicio: v('fecha-inicio')|| '',
+    semanas:     parseInt(v('semanas') || '10'),
+    grupo:       v('grupo')       || '',
+    tematicas:   v('tematicas')   || '',
+    dba:         v('dba')         || '',
+    metodologia: v('metodologia') || 'Constructivismo',
+    consider:    v('consider')    || '',
+    recursos:    [...document.querySelectorAll('.cb-grid input:checked')].map(c => c.value),
+    horario:     getSchedule()
+  };
+}
+
+// ============================================================
+// GENERATE (template-based, no AI)
+// ============================================================
+async function generate() {
+  if (!validate(4)) return;
+  fd = collect();
+
+  document.getElementById('loading').classList.remove('hidden');
+  await sleep(1200);
+
+  const periodo = buildPeriodo(fd);
+  const clases  = buildClases(fd);
+
+  renderPeriodo(periodo, fd);
+  renderClases(clases, fd);
+
+  document.getElementById('loading').classList.add('hidden');
+  document.getElementById('form-section').classList.add('hidden');
+  document.getElementById('results-section').classList.remove('hidden');
+  document.getElementById('res-sub').textContent =
+    `${fd.area} · ${fd.grado} · ${fd.periodo} · ${fd.institucion}`;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+// ============================================================
+// TEMPLATE: PLAN DE PERÍODO
+// ============================================================
+const CONTENT = {
+  'Matemáticas': {
+    competencias: ['Pensamiento numérico y sistemas numéricos','Pensamiento espacial y sistemas geométricos','Pensamiento métrico y sistemas de medidas','Razonamiento y resolución de problemas','Comunicación matemática'],
+    conceptuales: ['Concepto de número y sistema de numeración','Operaciones aritméticas básicas','Propiedades geométricas de figuras planas','Unidades de medida convencionales','Resolución de situaciones problema'],
+    procedimentales: ['Lectura y escritura de números','Ejecución de algoritmos de suma, resta y multiplicación','Construcción y clasificación de figuras geométricas','Estimación y medición con instrumentos convencionales','Planteamiento y solución de problemas cotidianos'],
+    actitudinales: ['Perseverancia en la resolución de problemas','Respeto por las ideas matemáticas de los compañeros','Valoración de las matemáticas en la vida cotidiana','Organización y pulcritud en el trabajo matemático'],
+    instrumentos: ['Pruebas escritas individuales','Talleres y guías de trabajo','Observación directa durante las actividades','Cuaderno de matemáticas','Autoevaluación y coevaluación'],
+    apertura: ['Exploración de saberes previos mediante preguntas orientadoras','Presentación de situaciones problemas cotidianas relacionadas con el tema','Juegos matemáticos y retos numéricos como motivación'],
+    desarrollo: ['Explicación y modelación con material concreto y abstracto','Trabajo individual y cooperativo en guías de ejercitación','Retroalimentación colectiva de los ejercicios resueltos','Consolidación del concepto mediante ejemplos variados'],
+    cierre: ['Síntesis del aprendizaje mediante lluvia de ideas','Actividad de aplicación del concepto aprendido','Reflexión metacognitiva sobre el proceso de aprendizaje']
+  },
+  'Lenguaje': {
+    competencias: ['Comprensión e interpretación textual','Producción textual','Literatura','Medios de comunicación y otros sistemas simbólicos','Ética de la comunicación'],
+    conceptuales: ['Tipos de texto (narrativo, descriptivo, informativo)','Estructura del texto: introducción, nudo y desenlace','Componentes del lenguaje escrito: ortografía y gramática','Géneros literarios: cuento, fábula, poema','Comprensión lectora: literal, inferencial y crítica'],
+    procedimentales: ['Lectura oral y silenciosa con fluidez','Producción de textos con estructura clara','Identificación de ideas principales y secundarias','Uso correcto de signos de puntuación','Reconocimiento de personajes, tiempo y espacio en narrativa'],
+    actitudinales: ['Disfrute por la lectura y la literatura','Respeto por las producciones escritas de los compañeros','Cuidado y amor por la lengua materna','Disposición para escuchar y expresarse con claridad'],
+    instrumentos: ['Lectura en voz alta evaluada','Producción escrita de textos cortos','Fichas de lectura','Portafolio de escritura','Participación en actividades orales'],
+    apertura: ['Lectura compartida de un texto motivador','Activación de saberes previos mediante preguntas sobre el tema','Presentación de imágenes o videos relacionados con la temática'],
+    desarrollo: ['Análisis colectivo del texto con preguntas guía','Ejercicios de escritura guiada y autónoma','Trabajo con fichas de comprensión lectora y vocabulario','Socialización de producciones escritas'],
+    cierre: ['Lectura en voz alta de producciones de los estudiantes','Construcción colectiva de conclusiones','Reflexión sobre el proceso lector y escritor']
+  },
+  'Ciencias Naturales': {
+    competencias: ['Exploración del entorno natural','Identificación de seres vivos y no vivos','Comprensión de fenómenos naturales','Uso de método de indagación sencillo','Relación ciencia, tecnología y sociedad'],
+    conceptuales: ['Características de los seres vivos','El cuerpo humano y sus sistemas','Ecosistemas y cadenas alimenticias','Propiedades de la materia y los materiales','Fenómenos físicos: luz, sonido, calor'],
+    procedimentales: ['Observación y descripción de fenómenos naturales','Formulación de preguntas e hipótesis sencillas','Realización de experimentos sencillos','Registro de datos en tablas y diagramas','Elaboración de conclusiones a partir de evidencias'],
+    actitudinales: ['Curiosidad e interés por el mundo natural','Cuidado y respeto por el medio ambiente','Valoración de la ciencia como forma de conocer','Responsabilidad en el manejo de materiales de laboratorio'],
+    instrumentos: ['Informes de laboratorio','Mapas conceptuales','Pruebas escritas','Exposiciones orales','Diarios de observación'],
+    apertura: ['Demostración de un experimento motivador','Exploración de ideas previas con preguntas detonantes','Observación de imágenes, videos o muestras del tema'],
+    desarrollo: ['Experimentación guiada con materiales sencillos','Construcción colectiva del concepto mediante el diálogo','Registro de observaciones y datos en el cuaderno','Relación del concepto con situaciones cotidianas'],
+    cierre: ['Conclusiones del experimento o actividad','Mapa conceptual o esquema del tema aprendido','Reflexión sobre la importancia del tema en la vida']
+  }
+};
+
+function getContent(area) {
+  const key = Object.keys(CONTENT).find(k => area.includes(k)) || 'Matemáticas';
+  return CONTENT[key];
+}
+
+function buildPeriodo(d) {
+  const c = getContent(d.area);
+  const temas = d.tematicas.split(/[,;\n]/).map(t => t.trim()).filter(Boolean);
+  const totalClases = d.semanas * d.horario.length;
+
+  const cronograma = [];
+  const semasGroup = Math.ceil(temas.length / d.semanas);
+  for (let s = 1; s <= d.semanas; s++) {
+    const tIdx = (s - 1) % temas.length;
+    const tema = temas[tIdx] || `Tema semana ${s}`;
+    const fechaSem = addDays(d.fechaInicio, (s - 1) * 7);
+    cronograma.push({
+      semana: s,
+      fechas: fechaSem ? `Semana del ${fechaSem}` : `Semana ${s}`,
+      temas: tema,
+      actividades: `Explicación, ejercitación y retroalimentación sobre: ${tema}`,
+      eval: s % 2 === 0 ? 'Taller formativo y revisión de cuaderno' : 'Observación y participación en clase'
+    });
+  }
+
+  return {
+    objetivo_general: `Desarrollar en los estudiantes de ${d.grado} las competencias propias del área de ${d.area} durante el ${d.periodo}, a través de estrategias didácticas basadas en la metodología ${d.metodologia}, potenciando el pensamiento crítico y la aplicación de conocimientos en contextos reales.`,
+    objetivos: [
+      `Identificar y comprender los conceptos fundamentales de: ${temas.slice(0,2).join(', ')}.`,
+      `Desarrollar habilidades procedimentales para aplicar los conocimientos del área en situaciones problema del entorno.`,
+      `Fortalecer actitudes de respeto, colaboración y valoración del conocimiento en el trabajo individual y grupal.`,
+      `Relacionar los aprendizajes del período con situaciones cotidianas y del contexto colombiano.`
+    ],
+    competencias: c.competencias,
+    dba: d.dba || `Desarrollar las competencias propias del área de ${d.area} para el ${d.grado} según los DBA del MEN.`,
+    contenidos: {
+      conceptuales: temas.length ? temas.map(t => `Comprensión de: ${t}`) : c.conceptuales,
+      procedimentales: c.procedimentales,
+      actitudinales: c.actitudinales
+    },
+    apertura: c.apertura,
+    desarrollo: c.desarrollo,
+    cierre: c.cierre,
+    recursos: d.recursos.length ? d.recursos : ['Tablero y marcadores', 'Cuadernos', 'Libros de texto'],
+    eval: {
+      criterios: [
+        `Comprende y explica los conceptos trabajados sobre: ${temas[0] || d.area}`,
+        'Participa activamente en las actividades de clase con respeto y colaboración',
+        `Resuelve situaciones problema relacionadas con ${d.area} utilizando procedimientos adecuados`,
+        'Presenta trabajos y tareas con orden, limpieza y puntualidad'
+      ],
+      instrumentos: c.instrumentos,
+      ser:   '30% – Actitudes, valores, disposición para aprender y convivencia',
+      saber: '35% – Apropiación de conceptos y conocimientos del área',
+      hacer: '35% – Aplicación de procedimientos y resolución de problemas'
+    },
+    cronograma,
+    bibliografia: [
+      'Ministerio de Educación Nacional (2006). Estándares Básicos de Competencias.',
+      `Ministerio de Educación Nacional (2016). Derechos Básicos de Aprendizaje – ${d.area}.`,
+      `Libro de texto de ${d.area} para ${d.grado} grado. Editorial adoptada por la institución.`,
+      'MEN (1994). Ley General de Educación 115.'
+    ]
+  };
+}
+
+function addDays(dateStr, days) {
+  if (!dateStr) return '';
+  try {
+    const d = new Date(dateStr + 'T12:00:00');
+    d.setDate(d.getDate() + days);
+    return d.toLocaleDateString('es-CO', { day: '2-digit', month: 'long' });
+  } catch { return ''; }
+}
+
+// ============================================================
+// TEMPLATE: CLASES
+// ============================================================
+function buildClases(d) {
+  const temas = d.tematicas.split(/[,;\n]/).map(t => t.trim()).filter(Boolean);
+  const c = getContent(d.area);
+  const clases = [];
+  let claseNum = 1;
+
+  const startDate = d.fechaInicio ? new Date(d.fechaInicio + 'T12:00:00') : new Date();
+  const diasSemana = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  const diasNum = { 'Lunes':1,'Martes':2,'Miércoles':3,'Jueves':4,'Viernes':5 };
+
+  for (let sem = 0; sem < d.semanas; sem++) {
+    for (const slot of d.horario) {
+      const tIdx = (claseNum - 1) % temas.length;
+      const tema = temas[tIdx] || `Tema ${claseNum}`;
+
+      // Calculate date
+      const target = diasNum[slot.dia] ?? 1;
+      const base = new Date(startDate);
+      base.setDate(base.getDate() + sem * 7);
+      const baseDay = base.getDay();
+      const diff = (target - baseDay + 7) % 7;
+      const claseDate = new Date(base);
+      claseDate.setDate(base.getDate() + diff);
+      const fechaStr = claseDate.toLocaleDateString('es-CO', { day:'2-digit', month:'2-digit', year:'numeric' });
+
+      // Duration in minutes
+      const [h1, m1] = slot.inicio.split(':').map(Number);
+      const [h2, m2] = slot.fin.split(':').map(Number);
+      const total = (h2 * 60 + m2) - (h1 * 60 + m1);
+      const ap = Math.round(total * 0.15);
+      const de = Math.round(total * 0.65);
+      const ci = total - ap - de;
+
+      clases.push({
+        numero: claseNum,
+        semana: sem + 1,
+        fecha: fechaStr,
+        dia: slot.dia,
+        inicio: slot.inicio,
+        fin: slot.fin,
+        tema,
+        objetivo: `Al finalizar la clase, el estudiante identificará y aplicará los conceptos relacionados con "${tema}" mediante actividades prácticas y participativas propias de la metodología ${d.metodologia}.`,
+        apertura: {
+          dur: `${ap} minutos`,
+          act: 'Exploración de saberes previos',
+          desc: `El docente inicia la sesión con preguntas motivadoras sobre "${tema}". Los estudiantes comparten sus conocimientos previos mediante una lluvia de ideas en el tablero. Se presenta el objetivo de la clase y se muestra una imagen o situación problema relacionada.`
+        },
+        desarrollo: {
+          dur: `${de} minutos`,
+          act: `Construcción del conocimiento: ${tema}`,
+          desc: `Mediante la metodología ${d.metodologia}, el docente presenta y explica el concepto de "${tema}" usando ${d.recursos[0] || 'el tablero'}. Los estudiantes realizan actividades guiadas en el cuaderno y participan activamente con preguntas y reflexiones. Se trabaja en parejas o pequeños grupos para consolidar el aprendizaje.`
+        },
+        cierre: {
+          dur: `${ci} minutos`,
+          act: 'Síntesis y evaluación formativa',
+          desc: `Los estudiantes resumen los aprendizajes de la clase con sus propias palabras. El docente realiza preguntas de cierre para verificar la comprensión. Se asigna una actividad de refuerzo o tarea relacionada con "${tema}" para consolidar el aprendizaje en casa.`
+        },
+        recursos: d.recursos.length ? d.recursos.slice(0,3) : ['Tablero', 'Cuadernos'],
+        eval: `Observación directa de la participación. Revisión de ejercicios del cuaderno sobre "${tema}". Preguntas orales de verificación de comprensión.`,
+        obs: d.consider || ''
+      });
+
+      claseNum++;
+    }
+  }
+  return clases;
+}
+
+// ============================================================
+// RENDER PERÍODO
+// ============================================================
+function renderPeriodo(p, d) {
+  const li = arr => (arr || []).map(i => `<li>${i}</li>`).join('');
+  document.getElementById('cont-periodo').innerHTML = `
+    <div class="doc-hdr">
+      <div class="doc-inst">${d.institucion}</div>
+      <div class="doc-title">Plan de Período &mdash; ${d.area}</div>
+      <div class="doc-meta">
+        <span><i class="fas fa-graduation-cap"></i> ${d.grado}${d.grupo ? ' · ' + d.grupo : ''}</span>
+        <span><i class="fas fa-clock"></i> ${d.periodo}</span>
+        <span><i class="fas fa-user"></i> ${d.nombre}</span>
+        <span><i class="fas fa-calendar"></i> ${d.anio}</span>
+        <span><i class="fas fa-map-marker-alt"></i> ${d.municipio}${d.depto ? ', ' + d.depto : ''}</span>
+        <span><i class="fas fa-hourglass-half"></i> ${d.horas} h/semana · ${d.semanas} semanas</span>
+      </div>
+    </div>
+
+    <div class="doc-sec">
+      <div class="doc-sec-title"><i class="fas fa-bullseye"></i> Objetivo General</div>
+      <div class="doc-text">${p.objetivo_general}</div>
+    </div>
+
+    <div class="doc-sec">
+      <div class="doc-sec-title"><i class="fas fa-list-check"></i> Objetivos Específicos</div>
+      <ul class="doc-list">${li(p.objetivos)}</ul>
+    </div>
+
+    <div class="doc-sec">
+      <div class="doc-sec-title"><i class="fas fa-star"></i> Competencias del Área</div>
+      <ul class="doc-list">${li(p.competencias)}</ul>
+    </div>
+
+    ${p.dba ? `<div class="doc-sec">
+      <div class="doc-sec-title"><i class="fas fa-certificate"></i> DBA / Indicadores de Logro</div>
+      <div class="doc-text">${p.dba}</div>
+    </div>` : ''}
+
+    <div class="doc-sec">
+      <div class="doc-sec-title"><i class="fas fa-book"></i> Contenidos</div>
+      <div class="doc-grid-3">
+        <div class="doc-card"><div class="doc-card-title">Conceptuales</div><ul class="doc-list">${li(p.contenidos.conceptuales)}</ul></div>
+        <div class="doc-card"><div class="doc-card-title">Procedimentales</div><ul class="doc-list">${li(p.contenidos.procedimentales)}</ul></div>
+        <div class="doc-card"><div class="doc-card-title">Actitudinales</div><ul class="doc-list">${li(p.contenidos.actitudinales)}</ul></div>
+      </div>
+    </div>
+
+    <div class="doc-sec">
+      <div class="doc-sec-title"><i class="fas fa-route"></i> Secuencia Didáctica</div>
+      <div class="doc-grid-3">
+        <div class="doc-card"><div class="doc-card-title" style="color:#1d4ed8">Apertura</div><ul class="doc-list">${li(p.apertura)}</ul></div>
+        <div class="doc-card"><div class="doc-card-title" style="color:#15803d">Desarrollo</div><ul class="doc-list">${li(p.desarrollo)}</ul></div>
+        <div class="doc-card"><div class="doc-card-title" style="color:#7e22ce">Cierre</div><ul class="doc-list">${li(p.cierre)}</ul></div>
+      </div>
+    </div>
+
+    <div class="doc-sec">
+      <div class="doc-sec-title"><i class="fas fa-ruler"></i> Evaluación</div>
+      <div class="eval-grid">
+        <div class="doc-card"><div class="doc-card-title">Criterios de Evaluación</div><ul class="doc-list">${li(p.eval.criterios)}</ul></div>
+        <div class="doc-card"><div class="doc-card-title">Instrumentos</div><ul class="doc-list">${li(p.eval.instrumentos)}</ul></div>
+      </div>
+      <div class="pct-row">
+        <span class="pct pct-ser"><i class="fas fa-heart"></i> ${p.eval.ser}</span>
+        <span class="pct pct-saber"><i class="fas fa-brain"></i> ${p.eval.saber}</span>
+        <span class="pct pct-hacer"><i class="fas fa-hands"></i> ${p.eval.hacer}</span>
+      </div>
+    </div>
+
+    <div class="doc-sec">
+      <div class="doc-sec-title"><i class="fas fa-calendar-week"></i> Cronograma del Período</div>
+      <div style="overflow-x:auto">
+        <table class="cron-table">
+          <thead><tr><th>Semana</th><th>Temas</th><th>Actividades</th><th>Evaluación Formativa</th></tr></thead>
+          <tbody>${p.cronograma.map(r => `<tr><td><strong>Sem. ${r.semana}</strong><br/><small style="color:#888">${r.fechas}</small></td><td>${r.temas}</td><td>${r.actividades}</td><td>${r.eval}</td></tr>`).join('')}</tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="doc-sec">
+      <div class="doc-sec-title"><i class="fas fa-cubes"></i> Recursos Didácticos</div>
+      <ul class="doc-list">${li(p.recursos)}</ul>
+    </div>
+
+    <div class="doc-sec">
+      <div class="doc-sec-title"><i class="fas fa-book-open"></i> Bibliografía</div>
+      <ul class="doc-list">${li(p.bibliografia)}</ul>
+    </div>
+  `;
+}
+
+// ============================================================
+// RENDER CLASES
+// ============================================================
+function renderClases(clases, d) {
+  const html = clases.map(c => `
+    <div class="clase-card">
+      <div class="clase-hdr">
+        <span class="clase-num">Clase ${c.numero} &bull; Semana ${c.semana}</span>
+        <span class="clase-titulo">${c.tema}</span>
+        <span class="clase-fecha"><i class="fas fa-calendar-day"></i> ${c.dia} ${c.fecha} &bull; ${c.inicio}–${c.fin}</span>
+      </div>
+      <div class="clase-body">
+        <div class="doc-sec">
+          <div class="doc-sec-title"><i class="fas fa-bullseye"></i> Objetivo</div>
+          <div class="doc-text">${c.objetivo}</div>
+        </div>
+        <div class="momento m-ap">
+          <div class="m-hdr"><span class="m-title"><i class="fas fa-door-open"></i> Apertura</span><span class="m-dur">${c.apertura.dur}</span></div>
+          <div class="m-act">${c.apertura.act}</div>
+          <div class="m-desc">${c.apertura.desc}</div>
+        </div>
+        <div class="momento m-de">
+          <div class="m-hdr"><span class="m-title"><i class="fas fa-chalkboard-teacher"></i> Desarrollo</span><span class="m-dur">${c.desarrollo.dur}</span></div>
+          <div class="m-act">${c.desarrollo.act}</div>
+          <div class="m-desc">${c.desarrollo.desc}</div>
+        </div>
+        <div class="momento m-ci">
+          <div class="m-hdr"><span class="m-title"><i class="fas fa-flag-checkered"></i> Cierre</span><span class="m-dur">${c.cierre.dur}</span></div>
+          <div class="m-act">${c.cierre.act}</div>
+          <div class="m-desc">${c.cierre.desc}</div>
+        </div>
+      </div>
+      <div class="clase-foot">
+        <div>
+          <div class="cf-label"><i class="fas fa-cubes"></i> Recursos</div>
+          <div class="cf-val">${c.recursos.join(', ')}</div>
+        </div>
+        <div>
+          <div class="cf-label"><i class="fas fa-check-double"></i> Evaluación formativa</div>
+          <div class="cf-val">${c.eval}</div>
+        </div>
+        ${c.obs ? `<div style="grid-column:1/-1"><div class="cf-label"><i class="fas fa-sticky-note"></i> Observaciones</div><div class="cf-val">${c.obs}</div></div>` : ''}
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('cont-clases').innerHTML = `
+    <div class="doc-hdr">
+      <div class="doc-inst">${d.institucion}</div>
+      <div class="doc-title">Planeación Clase a Clase &mdash; ${d.area}</div>
+      <div class="doc-meta">
+        <span><i class="fas fa-graduation-cap"></i> ${d.grado}</span>
+        <span><i class="fas fa-clock"></i> ${d.periodo}</span>
+        <span><i class="fas fa-user"></i> ${d.nombre}</span>
+        <span><i class="fas fa-list-ol"></i> ${clases.length} clases en total</span>
+      </div>
+    </div>
+    ${html}
+  `;
+}
+
+// ============================================================
+// TABS
+// ============================================================
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.getElementById('tab-periodo').classList.toggle('hidden', tab !== 'periodo');
+  document.getElementById('tab-clases').classList.toggle('hidden',  tab !== 'clases');
+}
+
+// ============================================================
+// RESET
+// ============================================================
+function reset() {
+  document.getElementById('results-section').classList.add('hidden');
+  document.getElementById('form-section').classList.remove('hidden');
+  step = 1;
+  updateUI();
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+// ============================================================
+// PDF EXPORT
+// ============================================================
+async function exportPDF(type) {
+  const btn = document.getElementById(type === 'periodo' ? 'btn-pdf-p' : 'btn-pdf-c');
+  const orig = btn.innerHTML;
+  btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Generando...';
+  btn.disabled = true;
+
+  try {
+    switchTab(type);
+    await sleep(150);
+
+    const el = document.getElementById(type === 'periodo' ? 'cont-periodo' : 'cont-clases');
+    const { jsPDF } = window.jspdf;
+
+    const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: '#fff', logging: false });
+    const img    = canvas.toDataURL('image/png');
+    const pdf    = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+    const pw = pdf.internal.pageSize.getWidth();
+    const ph = pdf.internal.pageSize.getHeight();
+    const mg = 10;
+    const cw = pw - mg * 2;
+    const ratio = cw / (canvas.width / (96 / 25.4));
+    const ih = (canvas.height / canvas.width) * cw;
+    const pages = Math.ceil(ih / (ph - mg * 2 - 6));
+
+    for (let p = 0; p < pages; p++) {
+      if (p > 0) pdf.addPage();
+      // flag bar
+      pdf.setFillColor(252,209,22); pdf.rect(0, 0, pw*0.5,  2, 'F');
+      pdf.setFillColor(0, 56, 147); pdf.rect(pw*0.5, 0, pw*0.25, 2, 'F');
+      pdf.setFillColor(206,17,38);  pdf.rect(pw*0.75, 0, pw*0.25, 2, 'F');
+
+      const sy = p * (ph - mg * 2 - 6);
+      pdf.addImage(img, 'PNG', mg, mg + 4, cw, ih, '', 'FAST');
+
+      pdf.setFontSize(7.5);
+      pdf.setTextColor(160,160,160);
+      const title = `${type === 'periodo' ? 'Plan de Período' : 'Planeación de Clases'} · ${fd.area} · ${fd.grado} · ${fd.institucion}`;
+      pdf.text(title, pw/2, ph - 4, { align:'center' });
+      pdf.text(`Página ${p+1} de ${pages}`, pw - mg, ph - 4, { align:'right' });
+    }
+
+    const fn = `${type==='periodo'?'Plan-Periodo':'Planeacion-Clases'}_${fd.area}_${fd.grado}.pdf`
+      .replace(/\s+/g,'-').replace(/[°ñáéíóú]/g, c => ({'°':'','ñ':'n','á':'a','é':'e','í':'i','ó':'o','ú':'u'}[c]||c));
+    pdf.save(fn);
+
+  } catch(e) {
+    console.error(e);
+    toast('No se pudo generar el PDF. Usa Ctrl+P para imprimir.');
+  } finally {
+    btn.innerHTML = orig;
+    btn.disabled = false;
+  }
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function toast(msg) {
+  document.querySelector('.toast')?.remove();
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+</script>
+</body>
+</html>
